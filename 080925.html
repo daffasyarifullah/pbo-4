@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>080925</title>
+</head>
+<body>
+  <form id="formsaya">
+    <input type="submit" value="Submit">
+  </form>
+    <input type="date" id="abcd">
+  
+  <div id="gatau" style="display:none;"></div> 
+<script src="abcd.js"></script>
+  <script>
+    
+    var nama = prompt("Nama Anda siapa?", "Asep");
+var awal = prompt("Mendengar Suara apa?", "Burung berkicau");
+let saya = prompt("Hari Apa?", "Jum'at");
+let ales = prompt("Kerja Apa?", "Kantor");
+var mdng = prompt("Makan Apa?", "Daging");
+let olga = prompt("olahraga apa?", "Basket");
+var tnggl = prompt("tanggal berapa", "Tanggal");
+
+document.write("<p><b>" + tnggl + "</b></p>");
+
+const form = document.getElementById("formsaya"); 
+const hasil = document.getElementById("gatau"); 
+
+form.addEventListener("submit", function(e) {
+    e.preventDefault();
+    
+    const ya = document.getElementById("abcd");
+    const tanggalDipilih = ya.value; // mengambil nilai dari input date
+    
+    hasil.style.display = "block"; // supaya kelihatan
+    hasil.innerHTML = `
+        <h1>Cerita Saya</h1>
+        <p><strong>Tanggal: ${tanggalDipilih || tnggl}</strong></p>
+        <p>Pagi Hari: ${nama} Bangun Pagi Karena Dengar ${awal} Pada Hari ${saya} Ia Bergegas Berangkat Ke ${ales}<br> 
+        Siang Hari: Waktu Istirahat Datang, Aku Makan ${mdng} dan Istirahat Sejenak <br>
+        Sore Hari: Saat Matahari Mulai Turun Aku Berolahraga ${olga} Agar Pikiran Jadi Lebih Tenang Dan Badan SEHAT!!!</p>`;
+});
+</script>
+</body>
+</html>
